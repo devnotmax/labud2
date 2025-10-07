@@ -1,0 +1,7 @@
+Hola,
+
+Me postulo para el puesto de {{POSICION}}.
+Adjunto mi CV para su consideración.
+
+Saludos,
+Tu Nombre
