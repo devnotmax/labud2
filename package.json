@@ -19,6 +19,8 @@
   "homepage": "https://github.com/devnotmax/labud2#readme",
   "dependencies": {
     "dotenv": "^17.2.3",
+    "express": "^5.1.0",
+    "googleapis": "^162.0.0",
     "node-telegram-bot-api": "^0.66.0",
     "nodemailer": "^7.0.9"
   }

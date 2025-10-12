@@ -1,55 +1,27 @@
-require("dotenv").config();
+// Carga la configuración centralizada
+const config = require("./config");
+
+// Importa las librerías necesarias
 const TelegramBot = require("node-telegram-bot-api");
-const nodemailer = require("nodemailer");
-const fs = require("fs");
 
-// Configuración del bot
-const bot = new TelegramBot(process.env.TELEGRAM_BOT_TOKEN, { polling: true });
+// Importa los manejadores
+const { registerCommandHandlers } = require("./handlers/commandHandler");
+const { registerMessageHandler } = require("./handlers/messageHandler");
 
-// Configuración del correo
-const transporter = nodemailer.createTransport({
-  service: "gmail",
-  auth: {
-    user: process.env.EMAIL_USER,
-    pass: process.env.EMAIL_PASS,
-  },
-});
+// --- Inicialización del Bot ---
+const bot = new TelegramBot(config.telegramBotToken, { polling: true });
 
-// Leer plantilla
-const plantilla = fs.readFileSync("carta.txt", "utf-8");
+// --- Manejo de Estado en Memoria ---
+// Estos objetos guardan el estado de la conversación para cada usuario.
+const setupState = {};
+const cvUploadState = {};
+const templateUploadState = {}; // <-- NUEVO ESTADO PARA LA PLANTILLA
 
-// Escuchar mensajes
-bot.on("message", async (msg) => {
-  const chatId = msg.chat.id;
-  const texto = msg.text;
+// --- Registro de Handlers ---
+// Pasamos la instancia del bot y los objetos de estado a nuestros manejadores.
+registerCommandHandlers(bot, setupState, cvUploadState, templateUploadState); // <-- Pasa templateUploadState
+registerMessageHandler(bot, setupState, cvUploadState, templateUploadState); // <-- Pasa templateUploadState
 
-  const partes = texto.split(",");
-  if (partes.length !== 2) {
-    bot.sendMessage(
-      chatId,
-      "Formato incorrecto. Usa: correo@ejemplo.com, Posición"
-    );
-    return;
-  }
-
-  const correoDestino = partes[0].trim();
-  const posicion = partes[1].trim();
-
-  const cartaPersonalizada = plantilla.replace("{{POSICION}}", posicion);
-
-  const mailOptions = {
-    from: process.env.EMAIL_USER,
-    to: correoDestino,
-    subject: `Aplicación para ${posicion}`,
-    text: cartaPersonalizada
-    // attachments: [{ filename: "CV.pdf", path: "./cv.pdf" }],
-  };
-
-  try {
-    await transporter.sendMail(mailOptions);
-    bot.sendMessage(chatId, `Correo enviado a ${correoDestino} ✅`);
-  } catch (error) {
-    console.error(error);
-    bot.sendMessage(chatId, "Error al enviar el correo ❌");
-  }
-});
+// --- Mensaje de Inicio ---
+console.log("🤖 Bot iniciado correctamente");
+console.log("🔐 Sistema de encriptación activo");

@@ -1,0 +1,122 @@
+{
+  "start": {
+    "header": "🤖 Postular a empresas nunca fue tan fácil",
+    "notConfigured": "⚠️  Configura tu cuenta con /config",
+    "configured": "✅ Ya estás configurado. Usa /enviar para comenzar.",
+    "commandsHeader": "Comandos disponibles:",
+    "footer": "🔐 Seguridad: Tus contraseñas están encriptadas."
+  },
+  "helpCommand": [
+    "📖 *GUÍA DE USO*",
+    "",
+    "🔐 *SEGURIDAD*:",
+    "• Tus contraseñas se encriptan antes de guardarse.",
+    "• Puedes eliminar todos tus datos con /borrar.",
+    "",
+    "📝 *CONFIGURACIÓN INICIAL*:",
+    "1. /config - Inicia el proceso para tus datos personales.",
+    "2. /cargar_cv - Sube tu CV en formato PDF.",
+    "3. /plantilla - Sube tu plantilla HTML personalizada.",
+    "",
+    "🔑 *OBTENER CONTRASEÑA DE APLICACIÓN*:",
+    "1. Ve a: https://myaccount.google.com/apppasswords",
+    "2. Activa la verificación en 2 pasos.",
+    "3. Genera una contraseña de aplicación.",
+    "4. Copia los 16 caracteres (sin espacios).",
+    "",
+    "📧 *ENVIAR POSTULACIONES*:",
+    "`/enviar destinatario@email.com, Nombre de la Posición, Asunto del Correo`",
+    "",
+    "Ejemplo:",
+    "`/enviar rrhh@empresa.com, Desarrollador Full Stack, Postulación para Desarrollador`",
+    "",
+    "🛠️ *OTROS COMANDOS*:",
+    "/miinfo - Ver tu configuración actual.",
+    "/cargar_cv - Para subir o actualizar tu CV.",
+    "/plantilla - Para subir o actualizar tu plantilla.",
+    "/borrar - Eliminar toda tu configuración.",
+    "/config - Para cambiar tus datos.",
+    "/clear - Limpiar mensajes del bot."
+  ],
+  "config": {
+    "initialMessage": [
+      "🔧 **Configuración de Cuenta**",
+      "",
+      "Este proceso consta de 4 pasos para configurar tus datos.",
+      "",
+      "**Paso 1/4:** ¿Cuál es tu **nombre completo**?",
+      "(Ej: Juan Pérez)"
+    ],
+    "nameSaved": "✅ Nombre guardado: {{name}}",
+    "promptEmail": "**Paso 2/4:** Ahora, tu **correo de Gmail**.",
+    "invalidEmail": "❌ Debe ser un correo de Gmail válido. Intenta de nuevo:",
+    "emailSaved": "✅ Email guardado: {{email}}",
+    "promptPassword": "**Paso 3/4:** Tu **contraseña de aplicación** de Google.\n\n⚠️ (NO es tu contraseña normal de Gmail. Genera una en: https://myaccount.google.com/apppasswords)",
+    "invalidPasswordLength": "⚠️ La contraseña debe tener 16 caracteres. La que enviaste tiene {{length}}.",
+    "passwordSaved": "✅ Contraseña guardada y encriptada.",
+    "promptPhone": "**Paso 4/4:** Finalmente, tu **número de teléfono**.\n(Ej: +54 9 381 123-4567)",
+    "completed": "🎉 **¡Configuración completada!**\n\nTodos tus datos han sido guardados.\n\nAhora puedes subir tu CV con /cargar_cv o tu plantilla con /plantilla, o enviar postulaciones con /enviar."
+  },
+  "cv": {
+    "prompt": "📄 Por favor, envía tu CV en formato PDF.",
+    "invalidFile": "❌ Archivo no válido. Por favor, envía un archivo con extensión `.pdf`.",
+    "downloadError": "❌ Hubo un error al descargar tu CV. Inténtalo de nuevo.",
+    "success": "✅ Tu CV ha sido guardado y se usará para tus futuras postulaciones."
+  },
+  "template": {
+    "prompt": [
+      "📄 **Subir Plantilla de Correo Personalizada**",
+      "",
+      "Por favor, envía tu plantilla en formato `.html`.",
+      "",
+      "⚠️ **Importante:** Tu archivo DEBE incluir los siguientes placeholders para que el bot funcione correctamente:",
+      "`{{POSICION}}`",
+      "`{{NOMBRE}}`",
+      "`{{EMAIL}}`",
+      "`{{TELEFONO}}`"
+    ],
+    "invalidFile": "❌ Archivo no válido. Por favor, envía un archivo con extensión `.html`.",
+    "downloadError": "❌ Hubo un error al descargar tu plantilla. Inténtalo de nuevo.",
+    "success": "✅ Tu plantilla HTML ha sido guardada y se usará para tus futuras postulaciones."
+  },
+  "miinfo": {
+    "notConfigured": "❌ No tienes configuración guardada. Usa /config.",
+    "header": "📋 Tu Configuración:",
+    "email": "📧 Email:",
+    "password": "🔑 Contraseña:",
+    "passwordValue": "************ (Encriptada)",
+    "passwordNotSet": "No configurada",
+    "cv": "📄 CV:",
+    "cvLoaded": "✅ Cargado",
+    "cvNotLoaded": "❌ No cargado. Usa /cargar_cv para subirlo.",
+    "template": "🎨 **Plantilla:**",
+    "templatePersonalized": "✅ Personalizada",
+    "templateGeneric": "📄 Genérica",
+    "footer": "🔐 Tu contraseña está encriptada en la base de datos."
+  },
+  "borrar": {
+    "success": "✅ Tu configuración ha sido eliminada.",
+    "notFound": "❌ No tienes configuración guardada."
+  },
+  "enviar": {
+    "notConfigured": "❌ Primero debes configurar tu cuenta con /config",
+    "badFormat": "❌ Formato incorrecto.\n\nUsa:\n`/enviar correo@ejemplo.com, Posición, Asunto; [párrafo opcional]`",
+    "sending": "⏳ Enviando correo...",
+    "success": [
+      "✅ ¡Correo enviado exitosamente!",
+      "",
+      "📧 **Destinatario:** {{correoDestino}}",
+      "💼 **Posición:** {{posicion}}",
+      "📝 **Asunto:** {{asunto}}",
+      "📄 **CV:** {{cvStatus}}"
+    ],
+    "cvAttached": "Adjunto ✓",
+    "cvNotIncluded": "No incluido ❌",
+    "error": "❌ Error al enviar el correo:\n\n",
+    "errorInvalidLogin": "Credenciales incorrectas. Verifica tu contraseña de aplicación y reconfigura con /config."
+  },
+  "clear": {
+    "start": "🧹 Limpiando mis mensajes recientes...",
+    "success": "✅ Limpieza parcial completada."
+  }
+}

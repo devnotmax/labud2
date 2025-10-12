@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <style>
+      body {
+        background-color: #f8f9fa;
+        font-family: "Arial", sans-serif;
+      }
+      .container {
+        max-width: 600px;
+        margin: 40px auto;
+        background: white;
+        padding: 40px;
+        border-radius: 10px;
+        box-shadow: 0 0 20px rgba(0, 0, 0, 0.1);
+      }
+      .header {
+        border-bottom: 3px solid #0d6efd;
+        padding-bottom: 20px;
+        margin-bottom: 30px;
+      }
+      .highlight {
+        background-color: #e7f3ff;
+        padding: 20px;
+        border-radius: 5px;
+        margin: 20px 0;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <div class="header">
+        <h2 class="text-primary">Aplicación para {{POSICION}}</h2>
+      </div>
+
+      <p>Estimado/a equipo de Recursos Humanos,</p>
+
+      <p>
+        Me dirijo a ustedes con gran interés en la posición de
+        <strong>{{POSICION}}</strong> en su distinguida organización.
+      </p>
+
+      <div class="highlight">
+        <p class="mb-0"><strong>¿Por qué soy el candidato ideal?</strong></p>
+        <ul class="mt-2">
+          <li>Experiencia comprobada en el área</li>
+          <li>Habilidades técnicas actualizadas</li>
+          <li>Fuerte capacidad de trabajo en equipo</li>
+        </ul>
+      </div>
+
+      <p>
+        Adjunto mi CV para su consideración y quedo a disposición para ampliar
+        cualquier información que consideren necesaria.
+      </p>
+
+      <p>Agradezco de antemano su tiempo y consideración.</p>
+
+      <div class="mt-4">
+        <p class="mb-1"><strong>Saludos cordiales,</strong></p>
+        <p class="mb-0">{{NOMBRE}}</p>
+        <p class="text-muted mb-0">{{EMAIL}} | {{TELEFONO}}</p>
+      </div>
+    </div>
+  </body>
+</html>
